@@ -1,7 +1,7 @@
 ---
 title: Azure Attestation SDK for C++
 description: Reference for Azure Attestation SDK for C++
-ms.date: 11/23/2026
+ms.date: 11/24/2026
 ms.topic: reference
 ms.devlang: cpp
 ms.service: attestation

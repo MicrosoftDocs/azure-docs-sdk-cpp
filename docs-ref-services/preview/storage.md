@@ -1,7 +1,7 @@
 ---
 title: Azure Storage SDK for C++
 description: Reference for Azure Storage SDK for C++
-ms.date: 11/27/2026
+ms.date: 11/30/2026
 ms.topic: reference
 ms.devlang: cpp
 ms.service: storage

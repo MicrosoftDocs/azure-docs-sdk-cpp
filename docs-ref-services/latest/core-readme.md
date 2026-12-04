@@ -1,7 +1,7 @@
 ---
 title: 
 keywords: Azure, cpp, SDK, API, azure-core, core
-ms.date: 07/10/2026
+ms.date: 12/04/2026
 ms.topic: reference
 ms.devlang: cpp
 ms.service: core
@@ -75,7 +75,7 @@ auto finalResult = operation.Value();
 
 ### HTTP Transport adapter
 
-Out of the box, the Azure SDK for C++ supports the libcurl and WinHTTP libraries as HTTP stacks for communicating with Azure services over the network. The SDK also provides a mechanism for `customer-implemented` _HTTP transport adapter_. [You can learn more about the transport adapter in this doc](https://github.com/Azure/azure-sdk-for-cpp/blob/azure-core_1.16.4/doc/HttpTransportAdapter.md#http-transport-adapter).
+Out of the box, the Azure SDK for C++ supports the libcurl and WinHTTP libraries as HTTP stacks for communicating with Azure services over the network. The SDK also provides a mechanism for `customer-implemented` _HTTP transport adapter_. [You can learn more about the transport adapter in this doc](https://github.com/Azure/azure-sdk-for-cpp/blob/azure-core_1.16.5/doc/HttpTransportAdapter.md#http-transport-adapter).
 
 ## Troubleshooting
 
@@ -128,6 +128,11 @@ Note, the listener callback is executed on the same thread as the operation that
 Where message processing is required, consider implementing in a way that the callback pushes the message 
 string into a thread-safe queue, so that another thread would pick the messages from that queue and handle them.
 
+### Running tests
+
+Some tests use `httpbin` server. In order to run them, set the `AZSDKCPPTEST_HTTPBIN_URL` environment variable to `https://httpbin.org/`, or to your deployed instance of that service.
+If the environment variable is not set, the corresponding unit test will get skipped.
+
 ## Next steps
 
 Explore and install available Azure SDK libraries.
@@ -165,13 +170,13 @@ Security issues and bugs should be reported privately, via email, to the Microso
 
 ### License
 
-Azure SDK for C++ is licensed under the [MIT](https://github.com/Azure/azure-sdk-for-cpp/blob/azure-core_1.16.4/LICENSE.txt) license.
+Azure SDK for C++ is licensed under the [MIT](https://github.com/Azure/azure-sdk-for-cpp/blob/azure-core_1.16.5/LICENSE.txt) license.
 
 <!-- LINKS -->
 [azsdk_vcpkg_install]: https://github.com/Azure/azure-sdk-for-cpp#download--install-the-sdk
-[azure_sdk_for_cpp_contributing]: https://github.com/Azure/azure-sdk-for-cpp/blob/azure-core_1.16.4/CONTRIBUTING.md
-[azure_sdk_for_cpp_contributing_developer_guide]: https://github.com/Azure/azure-sdk-for-cpp/blob/azure-core_1.16.4/CONTRIBUTING.md#developer-guide
-[azure_sdk_for_cpp_contributing_pull_requests]: https://github.com/Azure/azure-sdk-for-cpp/blob/azure-core_1.16.4/CONTRIBUTING.md#pull-requests
+[azure_sdk_for_cpp_contributing]: https://github.com/Azure/azure-sdk-for-cpp/blob/azure-core_1.16.5/CONTRIBUTING.md
+[azure_sdk_for_cpp_contributing_developer_guide]: https://github.com/Azure/azure-sdk-for-cpp/blob/azure-core_1.16.5/CONTRIBUTING.md#developer-guide
+[azure_sdk_for_cpp_contributing_pull_requests]: https://github.com/Azure/azure-sdk-for-cpp/blob/azure-core_1.16.5/CONTRIBUTING.md#pull-requests
 [azure_sdk_cpp_development_guidelines]: https://azure.github.io/azure-sdk/cpp_introduction.html
 [azure_cli]: https://learn.microsoft.com/cli/azure
 [azure_pattern_circuit_breaker]: https://learn.microsoft.com/azure/architecture/patterns/circuit-breaker
